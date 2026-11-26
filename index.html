@@ -976,38 +976,40 @@
         }
 
         @media (max-width: 480px) {
+            .card-inner { aspect-ratio: 3 / 4.3; }
+            
             .page { padding: 18px 14px; }
             .cover h1 { font-size: 2.2rem; letter-spacing: 3px; }
-            .inside-content { gap: 9px; }
-            .inside h2 { font-size: 1.5rem; }
-            .message { font-size: 0.9rem; padding: 12px 14px; line-height: 1.7; }
-            .signature { font-size: 0.95rem; padding-top: 10px; }
-            .avatar-wrap { width: 90px; height: 90px; }
-            .avatar-placeholder { font-size: 2.4rem; }
-            .inside-avatar { width: 52px; height: 52px; }
+
+            .inside-content { 
+                gap: 8px; 
+                padding-top: 22px;
+                padding-bottom: 15px;
+                justify-content: flex-start;
+            }
+            
+            .inside-avatar { width: 52px; height: 52px; margin-top: 5px; }
+            .inside h2 { font-size: 1.4rem; margin-top: 5px; }
+
+            .cake-wrapper { margin-top: 15px; transform: scale(0.9); } 
             .cake { width: 100px; height: 50px; }
             .cake-base { height: 38px; }
             .cake-icing { height: 16px; top: 4px; }
             .candles-row { top: -30px; gap: 16px; }
             .candle-body { width: 6px; height: 30px; }
             .flame { width: 10px; height: 15px; }
+            .blow-hint { margin-top: 5px; }
+
+            .message { font-size: 0.85rem; padding: 10px 12px; line-height: 1.6; }
+            .signature { font-size: 0.9rem; padding-top: 8px; margin-top: 5px; }
+            .gift-btn { font-size: 0.75rem; padding: 6px 16px; margin-top: 5px; }
+            
             .balloon { font-size: 1.8rem; }
             .floating-btn { width: 38px; height: 38px; font-size: 1rem; }
-            .gift-btn { font-size: 0.76rem; padding: 7px 16px; }
             .birthday-hat { width: 36px; height: 38px; top: -21px; }
-            /* 新增：手机端内页小帽子再缩小一点点 */
-            .inside-avatar .birthday-hat {
-                top: -9px;
-                width: 20px;
-                height: 22px;
-            }
-            .inside-avatar .birthday-hat::after {
-                top: -3px;
-                width: 7px;
-                height: 7px;
-            }
+            .inside-avatar .birthday-hat { top: -9px; width: 20px; height: 22px; }
+            .inside-avatar .birthday-hat::after { top: -3px; width: 7px; height: 7px; }
         }
-
         /* ========== 深色模式适配 ========== */
         @media (prefers-color-scheme: dark) {
             body {
@@ -1057,6 +1059,38 @@
             .floating-btn {
                 background: rgba(40, 32, 26, 0.7);
                 border-color: rgba(220, 180, 130, 0.35);
+            }
+            /* ===== 深色模式下的蛋糕与生日帽专属配色 ===== */
+            /* 1. 蛋糕底座变成焦糖色 */
+            .cake-base {
+                background: linear-gradient(to right, #d4a373, #b5835a);
+                box-shadow: inset -10px -5px 15px rgba(0, 0, 0, 0.4), 0 8px 15px rgba(0, 0, 0, 0.3);
+            }
+            
+            /* 2. 奶油变成柔和的米黄色，防止被浏览器强制反色变黑 */
+            .cake-icing {
+                background: #f4ebd9; 
+                box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+                forced-color-adjust: none; /* 防止手机强制反色 */
+            }
+            .cake-icing::after {
+                background-image: radial-gradient(circle at 10px 0, #f4ebd9 8px, transparent 9px);
+                forced-color-adjust: none;
+            }
+
+            /* 3. 蜡烛颜色和火苗微调 */
+            .candle-body {
+                background: repeating-linear-gradient(45deg, #4facfe, #4facfe 4px, #00f2fe 4px, #00f2fe 8px);
+            }
+            
+            /* 4. 生日帽降低一点饱和度，防止在暗背景下太刺眼 */
+            .birthday-hat {
+                background: repeating-linear-gradient(50deg, #d05c74 0 7px, #d4a373 7px 14px);
+                filter: drop-shadow(0 3px 5px rgba(0, 0, 0, 0.6));
+            }
+            .birthday-hat::after {
+                background: #f4ebd9;
+                box-shadow: 0 0 6px #d4a373, 0 0 2px #fff;
             }
         }
     </style>
@@ -1314,6 +1348,13 @@
 
             bgMusic.addEventListener('pause', function () { updateMusicBtn(false); });
             bgMusic.addEventListener('play', function () { updateMusicBtn(true); });
+            document.addEventListener('visibilitychange', function() {
+                if (document.hidden) {
+                    if (bgMusic && !bgMusic.paused) {
+                        bgMusic.pause();
+                    }
+                }
+            });
 
             // ============================================================
             // 翻页（并尝试自动播放音乐）
